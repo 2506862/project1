@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        
+        <form action="" method="post" onsubmit="submitForm()"   >
+           <label for="">username</label>
+            <input type="text" id="username" name="username">
+            <br> <br>
+            <label for="password">password</label>
+            <input type="password" id="password" name="password">
+            <br> <br>   
+            <label for="phonenumber">Phone Number</label>
+            <input type="text" id="phonenumber" name="phonenumber">
+            <br> <br>
+            <button><a href="login.html">Submit</a></button>
+            <!-- <input type="submit" id="submit" value="Submit"> -->
+            <br> <br>
+
+          
+
+        </form>
+    </main>
+    
+</body>
+<!-- <script>
+    const form = document.querySelector('form');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        output.value = `Name: ${name}, Email: ${email}, Phone: ${phone}`;
+    }); -->
+    
+<!-- </script> -->
+
+<script>
+    let emp=[]
+    function submitForm(){
+        this.event.preventDefault();
+        let user=document.getElementById('username').value;
+        let pass=document.getElementById('password').value;
+        let phone=document.getElementById('phonenumber').value;
+
+        let empObj={
+            name:user,
+            email:pass,
+            phone:phone
+        }
+        emp.push(empObj);
+        console.log(emp);
+        localStorage.setItem('emp',JSON.stringify(emp));
+    }
+
+</script>
+</html>
